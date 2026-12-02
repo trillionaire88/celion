@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELION — Premium Daily Wellness | Australia</title>
+<meta name="description" content="Australian-owned premium daily wellness. Two formats, one standard. Every milligram on the pack. Wholesale enquiries welcome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0B1D33;--plum:#2D1B3D;--rose:#6B2D4E;--coral:#D45A3A;--gold:#C9985A;
+  --cream:#FAF8F5;--white:#FFFFFF;--text:#0B1D33;--text-light:#5A5A6A;
+  --text-inverse:#F0EBE5;--text-muted:rgba(240,235,229,0.5);
+  --serif:'Fraunces',serif;--sans:'Hanken Grotesk',sans-serif;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);color:var(--text);background:var(--cream);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:all .4s ease}
+nav.scrolled{background:rgba(11,29,51,0.95);backdrop-filter:blur(12px);padding:14px 0}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+.nav-brand{font-family:var(--serif);font-size:1.25rem;font-weight:600;letter-spacing:.12em;color:var(--text-inverse)}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-family:var(--sans);font-size:.8rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--text-inverse);opacity:.7;transition:opacity .3s}
+.nav-links a:hover{opacity:1}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.nav-toggle span{display:block;width:24px;height:2px;background:var(--text-inverse);margin:5px 0;transition:all .3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;padding:120px 24px 80px}
+.hero::before{content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,#0B1D33 0%,#1A0E2A 18%,#3D1A3E 32%,#6B2D4E 48%,#B84435 65%,#C9985A 82%,#D4A853 100%);
+  background-size:200% 200%;animation:heroGradient 12s ease infinite}
+@keyframes heroGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 70%,rgba(201,152,90,.12) 0%,transparent 60%)}
+.hero-content{position:relative;z-index:1;max-width:800px}
+.hero-label{font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.25em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:32px}
+.hero-title{font-family:var(--serif);font-weight:300;font-size:clamp(3.5rem,12vw,9rem);
+  line-height:.9;letter-spacing:.04em;color:var(--text-inverse);margin-bottom:24px}
+.hero-sub{font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--text-inverse);opacity:.85;
+  line-height:1.5;margin-bottom:48px;max-width:600px;margin-left:auto;margin-right:auto}
+.hero-origin{font-family:var(--sans);font-size:.75rem;font-weight:500;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--text-muted)}
+.hero-origin span{color:var(--gold)}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.4}
+.scroll-hint span{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--text-inverse)}
+.scroll-line{width:1px;height:40px;background:var(--text-inverse);animation:scrollPulse 2s ease infinite}
+@keyframes scrollPulse{0%{opacity:.2;transform:scaleY(.5)}50%{opacity:.6;transform:scaleY(1)}100%{opacity:.2;transform:scaleY(.5)}}
+
+/* SECTION COMMON */
+section{padding:120px 0}
+.section-label{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.25em;
+  text-transform:uppercase;margin-bottom:16px}
+.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);
+  line-height:1.15;margin-bottom:16px}
+.section-intro{font-size:1.05rem;line-height:1.7;max-width:680px;color:var(--text-light)}
+.dark-section{background:var(--navy);color:var(--text-inverse)}
+.dark-section .section-label{color:var(--gold)}
+.dark-section .section-intro{color:var(--text-muted)}
+
+/* RANGE */
+.range-header{text-align:center;margin-bottom:80px}
+.range-header .section-intro{margin-left:auto;margin-right:auto}
+.format-block{margin-bottom:100px}
+.format-block:last-child{margin-bottom:0}
+.format-label{display:inline-flex;align-items:center;gap:12px;margin-bottom:24px}
+.format-tag{font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);padding:6px 14px;border:1px solid var(--gold);border-radius:2px}
+.format-badge{font-family:var(--sans);font-size:.65rem;font-weight:500;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--coral);padding:6px 14px;background:rgba(212,90,58,.08);border-radius:2px}
+.format-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.6rem,3.5vw,2.4rem);
+  line-height:1.2;margin-bottom:8px}
+.format-specs{font-size:.9rem;color:var(--text-light);margin-bottom:32px;line-height:1.6}
+.format-specs strong{color:var(--text);font-weight:600}
+
+/* INGREDIENT GRID */
+.ingredient-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1px;
+  background:var(--navy);border-radius:4px;overflow:hidden;margin-bottom:32px}
+.ingredient-card{background:rgba(11,29,51,.97);padding:24px 20px;display:flex;flex-direction:column}
+.ingredient-dose{font-family:var(--serif);font-size:1.6rem;font-weight:400;color:var(--gold);line-height:1.1}
+.ingredient-name{font-family:var(--sans);font-size:.78rem;font-weight:500;letter-spacing:.04em;
+  color:var(--text-inverse);margin-top:8px;line-height:1.3}
+.ingredient-grade{font-family:var(--sans);font-size:.65rem;color:var(--text-muted);margin-top:4px;
+  font-style:italic}
+
+/* FLAVOUR & CAFFEINE */
+.options-row{display:flex;flex-wrap:wrap;gap:40px;margin-bottom:24px}
+.option-group h4{font-family:var(--sans);font-size:.7rem;font-weight:600;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--text-light);margin-bottom:12px}
+.flavour-list,.caffeine-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.flavour-chip,.caffeine-chip{display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px;border-radius:3px;font-size:.82rem;font-weight:500;
+  background:var(--white);border:1px solid rgba(11,29,51,.08)}
+.flavour-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.dot-golden{background:linear-gradient(135deg,#E8A838,#D47B23)}
+.dot-twilight{background:linear-gradient(135deg,#6B3FA0,#A855C7)}
+.dot-spectrum{background:linear-gradient(135deg,#0B1D33,#6B2D4E,#D45A3A,#C9985A)}
+.dot-apricot{background:linear-gradient(135deg,#E8956B,#D4784A)}
+
+/* SWEETENING & EXCLUSIONS */
+.detail-line{font-size:.88rem;color:var(--text-light);line-height:1.6;margin-bottom:6px}
+.detail-line strong{color:var(--text);font-weight:600}
+
+/* SOFTGEL NOTE */
+.softgel-note{display:inline-block;padding:12px 20px;background:rgba(201,152,90,.08);
+  border-left:3px solid var(--gold);font-size:.85rem;color:var(--text-light);
+  line-height:1.5;margin-top:24px}
+
+/* STANDARD */
+.standard-header{text-align:center;margin-bottom:80px}
+.standard-header .section-intro{margin-left:auto;margin-right:auto;color:rgba(240,235,229,.55)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-bottom:80px}
+.pillar{text-align:center}
+.pillar-number{font-family:var(--sans);font-size:.65rem;font-weight:600;letter-spacing:.2em;
+  color:var(--gold);margin-bottom:16px}
+.pillar-title{font-family:var(--serif);font-weight:400;font-size:1.35rem;
+  color:var(--text-inverse);margin-bottom:12px;line-height:1.3}
+.pillar-text{font-size:.88rem;line-height:1.65;color:rgba(240,235,229,.5)}
+.pillar-highlight{color:var(--gold);font-weight:500}
+.divider{width:100%;height:1px;background:rgba(255,255,255,.06);margin:0 0 80px}
+
+/* EXCLUSIONS */
+.exclusions-block{text-align:center}
+.exclusions-block h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;
+  color:var(--text-inverse);margin-bottom:8px}
+.exclusions-block .sub{font-size:.88rem;color:rgba(240,235,229,.4);margin-bottom:32px}
+.exclusion-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:48px}
+.exclusion-tag{padding:8px 18px;border:1px solid rgba(255,255,255,.1);border-radius:2px;
+  font-size:.78rem;font-weight:500;color:rgba(240,235,229,.6);letter-spacing:.03em}
+.brand-quote{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2.2vw,1.4rem);
+  color:var(--text-inverse);line-height:1.5;max-width:640px;margin:0 auto;text-align:center;
+  padding:40px 0;border-top:1px solid rgba(255,255,255,.06)}
+.brand-quote span{color:var(--gold)}
+
+/* WHOLESALE */
+.wholesale{text-align:center;padding:120px 0;position:relative;overflow:hidden}
+.wholesale::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(201,152,90,.06) 0%,transparent 70%);pointer-events:none}
+.wholesale-label{font-family:var(--sans);font-size:.7rem;font-weight:700;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--coral);margin-bottom:24px}
+.wholesale-title{font-family:var(--serif);font-weight:400;font-size:clamp(1.8rem,4vw,2.8rem);
+  line-height:1.2;color:var(--text);margin-bottom:16px}
+.wholesale-sub{font-size:1.05rem;color:var(--text-light);line-height:1.6;max-width:560px;
+  margin:0 auto 48px}
+.contact-block{display:flex;flex-direction:column;align-items:center;gap:16px}
+.contact-email{font-family:var(--sans);font-size:1.1rem;font-weight:600;color:var(--navy);
+  padding:16px 40px;border:2px solid var(--navy);border-radius:3px;transition:all .3s;display:inline-block}
+.contact-email:hover{background:var(--navy);color:var(--text-inverse)}
+.contact-phone{font-size:.95rem;color:var(--text-light)}
+.contact-company{font-size:.78rem;color:var(--text-light);margin-top:8px;letter-spacing:.03em}
+
+/* FOOTER */
+footer{background:var(--navy);padding:48px 0;text-align:center}
+footer p{font-size:.75rem;color:rgba(240,235,229,.35);line-height:1.8;letter-spacing:.03em}
+footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;letter-spacing:.12em;
+  color:var(--gold);margin-bottom:16px}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:.1s}
+.reveal-delay-2{transition-delay:.2s}
+.reveal-delay-3{transition-delay:.3s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .pillars{grid-template-columns:1fr;gap:40px;max-width:500px;margin-left:auto;margin-right:auto}
+  .ingredient-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+@media(max-width:768px){
+  section{padding:80px 0}
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(11,29,51,.98);flex-direction:column;align-items:center;
+    justify-content:center;gap:32px}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:1rem;opacity:1}
+  .nav-toggle{display:block}
+  .hero{min-height:90vh;padding:100px 24px 60px}
+  .hero-title{letter-spacing:.02em}
+  .options-row{flex-direction:column;gap:24px}
+  .ingredient-grid{grid-template-columns:repeat(2,1fr)}
+  .ingredient-card{padding:18px 16px}
+  .ingredient-dose{font-size:1.3rem}
+  .exclusion-grid{gap:8px}
+  .exclusion-tag{padding:6px 12px;font-size:.72rem}
+}
+@media(max-width:480px){
+  .ingredient-grid{grid-template-columns:repeat(2,1fr)}
+  .ingredient-dose{font-size:1.15rem}
+  .ingredient-name{font-size:.72rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+<div class="container">
+  <a href="#" class="nav-brand">CELION</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#range">The Range</a></li>
+    <li><a href="#standard">The Standard</a></li>
+    <li><a href="#wholesale">Wholesale</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="hero-content">
+  <p class="hero-label">Premium Daily Wellness</p>
+  <h1 class="hero-title">CELION</h1>
+  <p class="hero-sub">Built to be the best daily drink on the planet.</p>
+  <p class="hero-origin">Australian-owned <span>·</span> Brisbane, QLD</p>
+</div>
+<div class="scroll-hint">
+  <span>Scroll</span>
+  <div class="scroll-line"></div>
+</div>
+</section>
+
+<!-- THE RANGE -->
+<section id="range">
+<div class="container">
+
+<div class="range-header reveal">
+  <p class="section-label" style="color:var(--gold)">The Range</p>
+  <h2 class="section-title">Two formats. One standard.<br>Every milligram on the pack.</h2>
+  <p class="section-intro">The two formats split nutrition the way your body does &mdash; water-soluble and fat-soluble &mdash; because one vehicle cannot carry both well. Bought together, they are a complete daily system.</p>
+</div>
+
+<!-- FORMAT 01 -->
+<div class="format-block reveal">
+<div class="format-label">
+  <span class="format-tag">Format 01</span>
+</div>
+<h3 class="format-title">CELION Daily Drink</h3>
+<p class="format-specs">
+  <strong>33 g serve &middot; Once a day &middot; 1 kg tub, 30 serves</strong><br>
+  Every dose on the pack. No proprietary blends. Nothing you have to take on trust.
+</p>
+
+<div class="ingredient-grid">
+  <div class="ingredient-card">
+    <span class="ingredient-dose">6,000 mg</span>
+    <span class="ingredient-name">Citrulline Malate</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">5,000 mg</span>
+    <span class="ingredient-name">Essential Amino Acids</span>
+    <span class="ingredient-grade">Ajinomoto-grade, fermented</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">5,000 mg</span>
+    <span class="ingredient-name">Collagen Peptides</span>
+    <span class="ingredient-grade">Hydrolysed</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">5,000 mg</span>
+    <span class="ingredient-name">Creatine Monohydrate</span>
+    <span class="ingredient-grade">Creapure&reg;</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">3,000 mg</span>
+    <span class="ingredient-name">L-Glutamine</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">2,000 mg</span>
+    <span class="ingredient-name">L-Carnitine L-Tartrate</span>
+    <span class="ingredient-grade">Carnipure&reg;</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">2,000 mg</span>
+    <span class="ingredient-name">Glycine</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">1,500 mg</span>
+    <span class="ingredient-name">L-Tyrosine</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">1,500 mg</span>
+    <span class="ingredient-name">Taurine</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">250 mg</span>
+    <span class="ingredient-name">Vitamin C</span>
+    <span class="ingredient-grade">DSM Quali-C&reg;</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">200 mg</span>
+    <span class="ingredient-name">L-Theanine</span>
+    <span class="ingredient-grade">Suntheanine&reg;, pure L-isomer</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">&mdash;</span>
+    <span class="ingredient-name">Beetroot Extract</span>
+    <span class="ingredient-grade">Decolourised</span>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
+<div>
+  <p class="detail-line"><strong>Electrolytes</strong></p>
+  <p class="detail-line">Magnesium (citrate &amp; malate) &middot; Potassium citrate &middot; Calcium citrate &middot; Premium sea salt &middot; Iodine 150 mcg &middot; Selenium 100 mcg &middot; Zinc 10 mg</p>
+</div>
+<div>
+  <p class="detail-line"><strong>Active B-Complex</strong></p>
+  <p class="detail-line">R5P (B2) &middot; Methylfolate (B9) &middot; Methylcobalamin (B12) &middot; D-Biotin</p>
+  <p class="detail-line" style="margin-top:12px"><strong>Sweetened with</strong> allulose and monk fruit &mdash; nothing else.</p>
+</div>
+</div>
+
+<div class="options-row">
+<div class="option-group">
+  <h4>Four Flavours</h4>
+  <ul class="flavour-list">
+    <li class="flavour-chip"><span class="flavour-dot dot-golden"></span>Golden Tropic</li>
+    <li class="flavour-chip"><span class="flavour-dot dot-twilight"></span>Twilight Berry</li>
+    <li class="flavour-chip"><span class="flavour-dot dot-spectrum"></span>Full Spectrum</li>
+    <li class="flavour-chip"><span class="flavour-dot dot-apricot"></span>Apricot Dawn</li>
+  </ul>
+</div>
+<div class="option-group">
+  <h4>Caffeine Options</h4>
+  <ul class="caffeine-list">
+    <li class="caffeine-chip">Zero &mdash; 0 mg</li>
+    <li class="caffeine-chip">Charged &mdash; 150 mg (yerba mate)</li>
+  </ul>
+</div>
+</div>
+
+<p class="detail-line" style="font-size:.8rem;color:var(--text-light)">
+  Visually colourless or naturally pale &mdash; natural colour only from real fruit.
+</p>
+
+</div><!-- end format 01 -->
+
+<!-- FORMAT 02 -->
+<div class="format-block reveal">
+<div class="format-label">
+  <span class="format-tag">Format 02</span>
+  <span class="format-badge">Joining the range shortly</span>
+</div>
+<h3 class="format-title">CELION Daily Softgels</h3>
+<p class="format-specs">
+  <strong>2 softgels &middot; Every day &middot; 60-count bottle, 30-day supply</strong><br>
+  Fat-soluble actives the drink cannot carry. Targeting ARTG AUST L listed medicine.
+</p>
+
+<div class="ingredient-grid">
+  <div class="ingredient-card">
+    <span class="ingredient-dose">DHA-dominant</span>
+    <span class="ingredient-name">rTG Omega-3</span>
+    <span class="ingredient-grade">TOTOX &lt;10, IFOS 5-star, molecular-distilled</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">100 mg</span>
+    <span class="ingredient-name">CoQ10 Ubiquinol</span>
+    <span class="ingredient-grade">Not ubiquinone</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">100 mg</span>
+    <span class="ingredient-name">Phosphatidylserine</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">100 mg</span>
+    <span class="ingredient-name">Rosemary Extract</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">100 IU</span>
+    <span class="ingredient-name">Vitamin E</span>
+    <span class="ingredient-grade">Mixed tocopherols</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">1,000 IU</span>
+    <span class="ingredient-name">Vitamin D3</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">90 mcg</span>
+    <span class="ingredient-name">Vitamin K2 MK-7</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">10 mg</span>
+    <span class="ingredient-name">Lutein</span>
+  </div>
+  <div class="ingredient-card">
+    <span class="ingredient-dose">4 mg</span>
+    <span class="ingredient-name">Natural Astaxanthin</span>
+  </div>
+</div>
+
+<div class="softgel-note">
+  The omega-3 is specified fresh: stable rTG form, molecular-distilled, with a low-oxidation target at encapsulation. The freshness standard most retail fish oil quietly fails.
+</div>
+
+</div><!-- end format 02 -->
+
+</div>
+</section>
+
+<!-- THE STANDARD -->
+<section id="standard" class="dark-section">
+<div class="container">
+
+<div class="standard-header reveal">
+  <p class="section-label">The Standard</p>
+  <h2 class="section-title" style="color:var(--text-inverse)">The whole pitch is transparency.<br>So we print everything.</h2>
+  <p class="section-intro">Among loud black-and-neon tubs, a gradient that stops the eye. Among proprietary blends, a label that hides nothing.</p>
+</div>
+
+<div class="pillars reveal">
+  <div class="pillar">
+    <p class="pillar-number">01</p>
+    <h3 class="pillar-title">Total Transparency</h3>
+    <p class="pillar-text">Zero proprietary blends. Every milligram is on the pack. The exact opposite of the black-tub norm. <span class="pillar-highlight">Nothing to hide behind.</span></p>
+  </div>
+  <div class="pillar">
+    <p class="pillar-number">02</p>
+    <h3 class="pillar-title">Clinical Doses</h3>
+    <p class="pillar-text">Real doses, not fairy dust. <span class="pillar-highlight">6,000 mg citrulline. 5,000 mg amino acids. 5,000 mg creatine.</span> Every active at a dose worth printing.</p>
+  </div>
+  <div class="pillar">
+    <p class="pillar-number">03</p>
+    <h3 class="pillar-title">Named Premium Grades</h3>
+    <p class="pillar-text"><span class="pillar-highlight">Creapure&reg; creatine. Suntheanine&reg; L-theanine. Carnipure&reg; L-carnitine. DSM Quali-C&reg; vitamin C.</span> Traceable, not anonymous bulk.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="exclusions-block reveal">
+  <h3>Clean by Design</h3>
+  <p class="sub">What we leave out is as considered as what we put in. Each exclusion has a documented reason.</p>
+  <div class="exclusion-grid">
+    <span class="exclusion-tag">No sucralose</span>
+    <span class="exclusion-tag">No aspartame</span>
+    <span class="exclusion-tag">No synthetic sweeteners</span>
+    <span class="exclusion-tag">No synthetic colours</span>
+    <span class="exclusion-tag">No soy</span>
+    <span class="exclusion-tag">No added iron</span>
+    <span class="exclusion-tag">No vitamin B6</span>
+    <span class="exclusion-tag">No citric acid</span>
+    <span class="exclusion-tag">No silicon dioxide</span>
+  </div>
+</div>
+
+<div class="brand-quote reveal">
+  <span>&ldquo;</span>Every milligram. On the pack. No exceptions.<span>&rdquo;</span>
+</div>
+
+</div>
+</section>
+
+<!-- WHOLESALE -->
+<section id="wholesale" class="wholesale">
+<div class="container">
+
+<div class="reveal">
+  <p class="wholesale-label">Wholesale Orders Only</p>
+  <h2 class="wholesale-title">Stock CELION in your stores<br>or enquire about bulk orders.</h2>
+  <p class="wholesale-sub">CELION is currently available to wholesale partners, stockists and trade buyers. Contact our sales team to discuss ranging, pricing and minimum orders.</p>
+  <div class="contact-block">
+    <a href="mailto:everyvoicedirector@outlook.com" class="contact-email">everyvoicedirector@outlook.com</a>
+    <p class="contact-phone">0439 303 839</p>
+    <p class="contact-company">Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, QLD</p>
+  </div>
+</div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+  <p class="footer-brand">CELION</p>
+  <p>Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, Queensland, Australia</p>
+  <p>Australian-owned, formulated in Australia, made to Australian standards.</p>
+  <p style="margin-top:16px;opacity:.5">&copy; 2026 Every Voice Pty Ltd. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+// Nav scroll behaviour
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile nav toggle
+const toggle = document.getElementById('navToggle');
+const links = document.getElementById('navLinks');
+toggle.addEventListener('click', () => {
+  links.classList.toggle('open');
+});
+links.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => links.classList.remove('open'));
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
