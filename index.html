@@ -119,6 +119,32 @@ section{padding:120px 0}
   border-left:3px solid var(--gold);font-size:.85rem;color:var(--text-light);
   line-height:1.5;margin-top:24px}
 
+/* THE PACK */
+.pack-header{text-align:center;margin-bottom:64px}
+.pack-header .section-intro{margin-left:auto;margin-right:auto}
+.pack-feature{background:var(--navy);border-radius:8px;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr 1fr;align-items:center;margin-bottom:24px}
+.pack-feature-img{padding:28px;display:flex;justify-content:center;align-items:center}
+.pack-feature-img img{max-height:520px;width:auto;border-radius:4px}
+.pack-feature-text{padding:48px 48px 48px 12px;color:var(--text-inverse)}
+.pack-feature-text .pk-eyebrow{font-family:var(--sans);font-size:.7rem;font-weight:600;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.pack-feature-text h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3vw,2.2rem);
+  line-height:1.2;margin-bottom:16px}
+.pack-feature-text p{font-size:.95rem;line-height:1.7;color:rgba(240,235,229,.62)}
+.pack-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pack-card{background:var(--white);border-radius:8px;overflow:hidden;
+  border:1px solid rgba(11,29,51,.07);display:flex;flex-direction:column}
+.pack-card-img{background:#F8F3EA;padding:28px;display:flex;align-items:center;
+  justify-content:center;flex:1}
+.pack-card-img img{max-height:420px;width:auto}
+.pack-card-body{padding:24px 28px 30px}
+.pack-card-body h4{font-family:var(--serif);font-weight:400;font-size:1.25rem;
+  margin-bottom:8px;line-height:1.25}
+.pack-card-body p{font-size:.86rem;line-height:1.6;color:var(--text-light)}
+.pack-disclaimer{text-align:center;font-size:.78rem;line-height:1.6;color:var(--text-light);
+  max-width:720px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(11,29,51,.08)}
+
 /* STANDARD */
 .standard-header{text-align:center;margin-bottom:80px}
 .standard-header .section-intro{margin-left:auto;margin-right:auto;color:rgba(240,235,229,.55)}
@@ -196,6 +222,10 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   .ingredient-dose{font-size:1.3rem}
   .exclusion-grid{gap:8px}
   .exclusion-tag{padding:6px 12px;font-size:.72rem}
+  .pack-feature{grid-template-columns:1fr}
+  .pack-feature-img{padding:24px}
+  .pack-feature-text{padding:4px 28px 36px}
+  .pack-pair{grid-template-columns:1fr;}
 }
 @media(max-width:480px){
   .ingredient-grid{grid-template-columns:repeat(2,1fr)}
@@ -212,6 +242,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   <a href="#" class="nav-brand">CELION</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#range">The Range</a></li>
+    <li><a href="#pack">The Pack</a></li>
     <li><a href="#standard">The Standard</a></li>
     <li><a href="#wholesale">Wholesale</a></li>
   </ul>
@@ -410,6 +441,53 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 </div>
 
 </div><!-- end format 02 -->
+
+</div>
+</section>
+
+<!-- THE PACK -->
+<section id="pack">
+<div class="container">
+
+<div class="pack-header reveal">
+  <p class="section-label" style="color:var(--gold)">The Pack</p>
+  <h2 class="section-title">Designed to look unlike<br>anything on the shelf.</h2>
+  <p class="section-intro">A gradient that stops the eye among loud black-and-neon tubs. Clean geometry, a sun-warmed palette, and every milligram still printed on the pack.</p>
+</div>
+
+<div class="pack-feature reveal">
+  <div class="pack-feature-img">
+    <img src="img/pack-pair.jpg" alt="CELION Daily Drink 1 kg tub and CELION Daily Softgels bottle shown together" loading="lazy">
+  </div>
+  <div class="pack-feature-text">
+    <p class="pk-eyebrow">Two Formats &middot; One Identity</p>
+    <h3>The drink and the softgels, side by side.</h3>
+    <p>Same sunset gradient, same restraint. One tub, one bottle, built to read as a single system on the shelf &mdash; because that is how they are taken.</p>
+  </div>
+</div>
+
+<div class="pack-pair">
+  <div class="pack-card reveal">
+    <div class="pack-card-img">
+      <img src="img/pack-tub.jpg" alt="CELION Daily Drink 1 kg tub with gradient label" loading="lazy">
+    </div>
+    <div class="pack-card-body">
+      <h4>Format 01 &mdash; Daily Drink</h4>
+      <p>1 kg screw-lid tub. 30 serves at 33 g. Light-shielded, recyclable PET, with in-tub desiccant for humid climates.</p>
+    </div>
+  </div>
+  <div class="pack-card reveal reveal-delay-1">
+    <div class="pack-card-img">
+      <img src="img/pack-glass.jpg" alt="A glass of CELION Daily Drink mixed with cold water" loading="lazy">
+    </div>
+    <div class="pack-card-body">
+      <h4>How it is served</h4>
+      <p>One scoop, half a litre of cold water, once a day. A clean pour the colour of late afternoon.</p>
+    </div>
+  </div>
+</div>
+
+<p class="pack-disclaimer reveal">Not suitable for children under 15 years of age or pregnant women: Should only be used under medical or dietetic supervision.</p>
 
 </div>
 </section>
