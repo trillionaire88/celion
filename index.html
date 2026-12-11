@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CELION — Premium Daily Wellness | Australia</title>
-<meta name="description" content="Australian-owned premium daily wellness. Two formats, one standard. Every milligram on the pack. Wholesale enquiries welcome.">
+<meta name="description" content="CELION by Every Voice: an Australian-owned daily drink formulation and planned softgel range. Wholesale and launch enquiries welcome.">
+<meta name="theme-color" content="#0B1D33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -22,6 +23,12 @@ body{font-family:var(--sans);color:var(--text);background:var(--cream);
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .container{max-width:1200px;margin:0 auto;padding:0 24px}
+.skip-link{position:absolute;left:16px;top:-48px;z-index:200;padding:10px 14px;background:var(--gold);color:var(--navy);font-weight:700;border-radius:3px}
+.skip-link:focus{top:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+
+.noscript-note{padding:12px 24px;background:#FFF4D6;color:#4B3510;text-align:center;font-size:.85rem;line-height:1.5}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:20px 0;transition:all .4s ease}
@@ -146,6 +153,17 @@ section{padding:120px 0}
 .pack-disclaimer{text-align:center;font-size:.78rem;line-height:1.6;color:var(--text-light);
   max-width:720px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(11,29,51,.08)}
 
+/* STATUS & EVIDENCE */
+.status-section{background:#F1ECE5}
+.status-header{max-width:760px;margin:0 auto 48px;text-align:center}
+.status-header .section-intro{margin-left:auto;margin-right:auto}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.status-card{background:var(--white);border:1px solid rgba(11,29,51,.09);border-radius:6px;padding:26px 24px}
+.status-card h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.25;margin-bottom:10px;color:var(--navy)}
+.status-card p{font-size:.88rem;line-height:1.65;color:var(--text-light)}
+.status-card strong{color:var(--text);font-weight:600}
+.status-source{font-size:.76rem!important;color:var(--text-light);margin-top:28px;text-align:center}
+
 /* STANDARD */
 .standard-header{text-align:center;margin-bottom:80px}
 .standard-header .section-intro{margin-left:auto;margin-right:auto;color:rgba(240,235,229,.55)}
@@ -188,6 +206,19 @@ section{padding:120px 0}
 .contact-email:hover{background:var(--navy);color:var(--text-inverse)}
 .contact-phone{font-size:.95rem;color:var(--text-light)}
 .contact-company{font-size:.78rem;color:var(--text-light);margin-top:8px;letter-spacing:.03em}
+.wholesale-form{width:min(100%,720px);margin:48px auto 0;text-align:left;padding:32px;background:var(--white);border:1px solid rgba(11,29,51,.08);border-radius:8px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field.full{grid-column:1 / -1}
+.form-field label{font-size:.78rem;font-weight:600;letter-spacing:.06em;color:var(--navy)}
+.form-field label span{color:var(--coral)}
+.form-field input,.form-field select,.form-field textarea{width:100%;border:1px solid rgba(11,29,51,.2);border-radius:3px;background:var(--cream);color:var(--text);padding:12px 13px;line-height:1.4}
+.form-field textarea{resize:vertical;min-height:120px}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--navy);outline:3px solid rgba(201,152,90,.3);outline-offset:0}
+.form-submit{margin-top:24px;padding:14px 22px;border:2px solid var(--navy);border-radius:3px;background:var(--navy);color:var(--text-inverse);font-weight:600;cursor:pointer;transition:all .3s}
+.form-submit:hover{background:var(--plum);border-color:var(--plum)}
+.form-note,.form-status{font-size:.78rem;line-height:1.6;color:var(--text-light);margin-top:14px}
+.form-status{min-height:1.3em;color:var(--navy);font-weight:600}
 
 /* FOOTER */
 footer{background:var(--navy);padding:48px 0;text-align:center}
@@ -202,10 +233,13 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 .reveal-delay-2{transition-delay:.2s}
 .reveal-delay-3{transition-delay:.3s}
 
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before,.scroll-line{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
 /* RESPONSIVE */
 @media(max-width:1024px){
   .pillars{grid-template-columns:1fr;gap:40px;max-width:500px;margin-left:auto;margin-right:auto}
   .ingredient-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .status-grid{grid-template-columns:1fr;max-width:680px;margin-left:auto;margin-right:auto}
 }
 @media(max-width:768px){
   section{padding:80px 0}
@@ -229,37 +263,49 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   .pack-feature-text{padding:4px 28px 36px}
   .pack-pair{grid-template-columns:1fr;}
 }
+@media(max-width:600px){
+  .wholesale-form{padding:24px 18px}
+  .form-grid{grid-template-columns:1fr}
+  .form-field.full{grid-column:auto}
+}
 @media(max-width:480px){
   .ingredient-grid{grid-template-columns:repeat(2,1fr)}
   .ingredient-dose{font-size:1.15rem}
   .ingredient-name{font-size:.72rem}
 }
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
+<noscript><div class="noscript-note">JavaScript is disabled. The product range and trade enquiry details remain available; scroll navigation and reveal effects are unavailable.</div></noscript>
 
-<!-- NAVIGATION -->
-<nav>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<nav aria-label="Primary navigation">
 <div class="container">
-  <a href="#" class="nav-brand">CELION</a>
+  <a href="#main-content" class="nav-brand" aria-label="CELION home">CELION</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#range">The Range</a></li>
     <li><a href="#pack">The Pack</a></li>
     <li><a href="#standard">The Standard</a></li>
+    <li><a href="#readiness">Readiness</a></li>
     <li><a href="#wholesale">Wholesale</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </div>
 </nav>
 
 <!-- HERO -->
+<main id="main-content">
 <section class="hero">
 <div class="hero-content">
   <p class="hero-label">Premium Daily Wellness</p>
   <h1 class="hero-title">CELION</h1>
-  <p class="hero-sub">Built to be the best daily drink on the planet.</p>
+  <p class="hero-sub">A fully disclosed daily drink formulation, prepared for launch with a planned softgel companion.</p>
   <p class="hero-origin">Australian-owned <span>·</span> Brisbane, QLD</p>
 </div>
 <div class="scroll-hint">
@@ -274,8 +320,8 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 
 <div class="range-header reveal">
   <p class="section-label" style="color:var(--gold)">The Range</p>
-  <h2 class="section-title">Two formats. One standard.<br>Every milligram on the pack.</h2>
-  <p class="section-intro">The two formats split nutrition the way your body does &mdash; water-soluble and fat-soluble &mdash; because one vehicle cannot carry both well. Bought together, they are a complete daily system.</p>
+  <h2 class="section-title">Two formats. One standard.<br>Every milligram specified.</h2>
+  <p class="section-intro">The range is designed in two formats: a 33 g daily drink and a planned softgel companion. Formula details below are current formulation specifications and may change before manufacture.</p>
 </div>
 
 <!-- FORMAT 01 -->
@@ -286,7 +332,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 <h3 class="format-title">CELION Daily Drink</h3>
 <p class="format-specs">
   <strong>33 g serve &middot; Once a day &middot; 1 kg tub, 30 serves</strong><br>
-  Every dose on the pack. No proprietary blends. Nothing you have to take on trust.
+  Current formulation lists each dose. Final label copy follows the manufactured product.
 </p>
 
 <div class="ingredient-grid">
@@ -305,7 +351,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <span class="ingredient-grade">Hydrolysed</span>
   </div>
   <div class="ingredient-card">
-    <span class="ingredient-dose">5,000 mg</span>
+    <span class="ingredient-dose">500 mg</span>
     <span class="ingredient-name">Creatine Monohydrate</span>
     <span class="ingredient-grade">Creapure&reg;</span>
   </div>
@@ -314,7 +360,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <span class="ingredient-name">L-Glutamine</span>
   </div>
   <div class="ingredient-card">
-    <span class="ingredient-dose">2,000 mg</span>
+    <span class="ingredient-dose">300 mg</span>
     <span class="ingredient-name">L-Carnitine L-Tartrate</span>
     <span class="ingredient-grade">Carnipure&reg;</span>
   </div>
@@ -327,7 +373,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <span class="ingredient-name">L-Tyrosine</span>
   </div>
   <div class="ingredient-card">
-    <span class="ingredient-dose">1,500 mg</span>
+    <span class="ingredient-dose">1,000 mg</span>
     <span class="ingredient-name">Taurine</span>
   </div>
   <div class="ingredient-card">
@@ -341,16 +387,16 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <span class="ingredient-grade">Suntheanine&reg;, pure L-isomer</span>
   </div>
   <div class="ingredient-card">
-    <span class="ingredient-dose">&mdash;</span>
+    <span class="ingredient-dose">~400 mg</span>
     <span class="ingredient-name">Beetroot Extract</span>
-    <span class="ingredient-grade">Decolourised</span>
+    <span class="ingredient-grade">Formulation target</span>
   </div>
 </div>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:32px">
 <div>
   <p class="detail-line"><strong>Electrolytes</strong></p>
-  <p class="detail-line">Magnesium (citrate &amp; malate) &middot; Potassium citrate &middot; Calcium citrate &middot; Premium sea salt &middot; Iodine 150 mcg &middot; Selenium 100 mcg &middot; Zinc 10 mg</p>
+  <p class="detail-line">Magnesium 150 mg (citrate/malate) &middot; Potassium 250 mg (citrate) &middot; Calcium 100 mg (citrate) &middot; Sea salt (~150 mg sodium) &middot; Iodine 150 mcg &middot; Selenium 100 mcg &middot; Zinc 10 mg</p>
 </div>
 <div>
   <p class="detail-line"><strong>Active B-Complex</strong></p>
@@ -373,13 +419,14 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   <h4>Caffeine Options</h4>
   <ul class="caffeine-list">
     <li class="caffeine-chip">Zero &mdash; 0 mg</li>
-    <li class="caffeine-chip">Charged &mdash; 150 mg (yerba mate)</li>
+    <li class="caffeine-chip">Charged &mdash; 150 mg (green coffee / yerba mate)</li>
+    <li class="caffeine-chip">Max Charge &mdash; 300 mg (green coffee / yerba mate)</li>
   </ul>
 </div>
 </div>
 
 <p class="detail-line" style="font-size:.8rem;color:var(--text-light)">
-  Visually colourless or naturally pale &mdash; natural colour only from real fruit.
+  Natural flavour systems; colour specified from beetroot extract.
 </p>
 
 </div><!-- end format 01 -->
@@ -393,14 +440,14 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 <h3 class="format-title">CELION Daily Softgels</h3>
 <p class="format-specs">
   <strong>2 softgels &middot; Every day &middot; 60-count bottle, 30-day supply</strong><br>
-  Fat-soluble actives the drink cannot carry. Targeting ARTG AUST L listed medicine.
+  Current formulation brief; launch timing and final regulatory classification to be confirmed before manufacture.
 </p>
 
 <div class="ingredient-grid">
   <div class="ingredient-card">
-    <span class="ingredient-dose">DHA-dominant</span>
-    <span class="ingredient-name">rTG Omega-3</span>
-    <span class="ingredient-grade">TOTOX &lt;10, IFOS 5-star, molecular-distilled</span>
+    <span class="ingredient-dose">1,000 mg</span>
+    <span class="ingredient-name">Omega-3, DHA-dominant</span>
+    <span class="ingredient-grade">rTG form; target specification</span>
   </div>
   <div class="ingredient-card">
     <span class="ingredient-dose">100 mg</span>
@@ -439,7 +486,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 </div>
 
 <div class="softgel-note">
-  The omega-3 is specified fresh: stable rTG form, molecular-distilled, with a low-oxidation target at encapsulation. The freshness standard most retail fish oil quietly fails.
+  The formulation brief specifies a 1,000 mg DHA-dominant omega-3 in rTG form. Final source, testing and release specifications must be confirmed before manufacture.
 </div>
 
 </div><!-- end format 02 -->
@@ -454,7 +501,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 <div class="pack-header reveal">
   <p class="section-label" style="color:var(--gold)">The Pack</p>
   <h2 class="section-title">Designed to look unlike<br>anything on the shelf.</h2>
-  <p class="section-intro">A gradient that stops the eye among loud black-and-neon tubs. Clean geometry, a sun-warmed palette, and every milligram still printed on the pack.</p>
+  <p class="section-intro">A gradient that stops the eye among loud black-and-neon tubs. Clean geometry and a sun-warmed palette, with the current formulation clearly disclosed.</p>
 </div>
 
 <div class="pack-feature reveal">
@@ -475,7 +522,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     </div>
     <div class="pack-card-body">
       <h4>Format 01 &mdash; Daily Drink</h4>
-      <p>1 kg screw-lid tub. 30 serves at 33 g. Light-shielded, recyclable PET, with in-tub desiccant for humid climates.</p>
+      <p>1 kg tub, 30 serves at 33 g. Final material, light-shielding and desiccant requirements are confirmed before manufacture.</p>
     </div>
   </div>
   <div class="pack-card reveal reveal-delay-1">
@@ -489,7 +536,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   </div>
 </div>
 
-<p class="pack-disclaimer reveal">Not suitable for children under 15 years of age or pregnant women: Should only be used under medical or dietetic supervision.</p>
+<p class="pack-disclaimer reveal">Product imagery is illustrative. Final pack format, materials, label copy and release specifications are confirmed before manufacture.</p>
 
 </div>
 </section>
@@ -508,17 +555,17 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   <div class="pillar">
     <p class="pillar-number">01</p>
     <h3 class="pillar-title">Total Transparency</h3>
-    <p class="pillar-text">Zero proprietary blends. Every milligram is on the pack. The exact opposite of the black-tub norm. <span class="pillar-highlight">Nothing to hide behind.</span></p>
+    <p class="pillar-text">The working formulation lists each active and dose. <span class="pillar-highlight">Final label copy follows the manufactured product.</span></p>
   </div>
   <div class="pillar">
     <p class="pillar-number">02</p>
-    <h3 class="pillar-title">Clinical Doses</h3>
-    <p class="pillar-text">Real doses, not fairy dust. <span class="pillar-highlight">6,000 mg citrulline. 5,000 mg amino acids. 5,000 mg creatine.</span> Every active at a dose worth printing.</p>
+    <h3 class="pillar-title">Specified Doses</h3>
+    <p class="pillar-text">The current drink formulation specifies <span class="pillar-highlight">6,000 mg citrulline, 5,000 mg amino acids and 500 mg creatine</span>. Final label copy follows manufacture.</p>
   </div>
   <div class="pillar">
     <p class="pillar-number">03</p>
     <h3 class="pillar-title">Named Premium Grades</h3>
-    <p class="pillar-text"><span class="pillar-highlight">Creapure&reg; creatine. Suntheanine&reg; L-theanine. Carnipure&reg; L-carnitine. DSM Quali-C&reg; vitamin C.</span> Traceable, not anonymous bulk.</p>
+    <p class="pillar-text">The brief names preferred grades where available, including <span class="pillar-highlight">Creapure&reg;, Suntheanine&reg;, Carnipure&reg; and DSM Quali-C&reg;</span>. Supplier and licence evidence is still required before final pack claims.</p>
   </div>
 </div>
 
@@ -526,7 +573,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 
 <div class="exclusions-block reveal">
   <h3>Clean by Design</h3>
-  <p class="sub">What we leave out is as considered as what we put in. Each exclusion has a documented reason.</p>
+  <p class="sub">The current formulation brief excludes the ingredients below. Final exclusions are confirmed against the manufactured formula and label.</p>
   <div class="exclusion-grid">
     <span class="exclusion-tag">No sucralose</span>
     <span class="exclusion-tag">No aspartame</span>
@@ -535,15 +582,39 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <span class="exclusion-tag">No soy</span>
     <span class="exclusion-tag">No added iron</span>
     <span class="exclusion-tag">No vitamin B6</span>
-    <span class="exclusion-tag">No citric acid</span>
-    <span class="exclusion-tag">No silicon dioxide</span>
   </div>
 </div>
 
 <div class="brand-quote reveal">
-  <span>&ldquo;</span>Every milligram. On the pack. No exceptions.<span>&rdquo;</span>
+  <span>&ldquo;</span>Every milligram. Specified clearly. No exceptions.<span>&rdquo;</span>
 </div>
 
+</div>
+</section>
+
+<!-- STATUS & EVIDENCE -->
+<section id="readiness" class="status-section">
+<div class="container">
+  <div class="status-header reveal">
+    <p class="section-label" style="color:var(--coral)">Readiness</p>
+    <h2 class="section-title">What is known.<br>What is still open.</h2>
+    <p class="section-intro">CELION is being prepared for launch. This status view separates the current formulation brief from manufactured-product, supplier and regulatory evidence.</p>
+  </div>
+  <div class="status-grid">
+    <article class="status-card reveal">
+      <h3>Current formulation</h3>
+      <p><strong>Drink:</strong> the 33 g serve, ingredient doses, flavours and caffeine options are recorded in the current formulation sources. <strong>Softgels:</strong> the 60-count, 30-day planned format and target ingredients are recorded in the sourcing brief.</p>
+    </article>
+    <article class="status-card reveal reveal-delay-1">
+      <h3>Not yet a release claim</h3>
+      <p>Final formula, label, pack materials, manufacturing route, batch testing, supplier certificates, regulatory classification, price, MOQ, lead time and availability remain open. Product imagery is illustrative.</p>
+    </article>
+    <article class="status-card reveal reveal-delay-2">
+      <h3>Battery enquiries</h3>
+      <p>The Aus Sodium Energy page is enquiry-only. The local record contains a 21-SKU July 2026 price list and a published source range of A$170–A$3,240 ex GST. Technical specifications and compliance evidence are withheld until conflicts are resolved.</p>
+    </article>
+  </div>
+  <p class="status-source">Source snapshot: CELION drink master catalogue and sourcing brief dated 27 June 2026; CELION battery price list dated 10 July 2026. These records are not product approval or a promise of availability.</p>
 </div>
 </section>
 
@@ -553,24 +624,60 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 
 <div class="reveal">
   <p class="wholesale-label">Wholesale Orders Only</p>
-  <h2 class="wholesale-title">Stock CELION in your stores<br>or enquire about bulk orders.</h2>
-  <p class="wholesale-sub">CELION is currently available to wholesale partners, stockists and trade buyers. Contact our sales team to discuss ranging, pricing and minimum orders.</p>
+  <h2 class="wholesale-title">Plan a CELION range for your stores<br>or enquire about bulk orders.</h2>
+  <p class="wholesale-sub">CELION is being prepared for launch. Trade buyers and stockists can enquire about the formulation, planned range and launch timing. Pricing, MOQ, lead time and final availability are confirmed after manufacturing is finalised.</p>
   <div class="contact-block">
     <a href="mailto:everyvoicedirector@outlook.com" class="contact-email">everyvoicedirector@outlook.com</a>
     <p class="contact-phone">0439 303 839</p>
-    <p class="contact-company">Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, QLD</p>
+    <p class="contact-company">Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, QLD &middot; Trade enquiries only</p>
   </div>
+  <form class="wholesale-form" id="wholesaleForm" action="mailto:everyvoicedirector@outlook.com" method="post" enctype="text/plain">
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="contactName">Your name <span aria-hidden="true">*</span></label>
+        <input id="contactName" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="contactCompany">Company <span aria-hidden="true">*</span></label>
+        <input id="contactCompany" name="company" type="text" autocomplete="organization" required>
+      </div>
+      <div class="form-field">
+        <label for="contactEmail">Email <span aria-hidden="true">*</span></label>
+        <input id="contactEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="form-field">
+        <label for="contactInterest">Enquiry type <span aria-hidden="true">*</span></label>
+        <select id="contactInterest" name="interest" required>
+          <option value="" selected disabled>Select one</option>
+          <option>Wholesale ranging</option>
+          <option>Bulk order</option>
+          <option>Product information</option>
+          <option>Launch timing</option>
+        </select>
+      </div>
+      <div class="form-field full">
+        <label for="contactMessage">Message <span aria-hidden="true">*</span></label>
+        <textarea id="contactMessage" name="message" rows="5" required placeholder="Tell us your store type, location and what you are considering."></textarea>
+      </div>
+    </div>
+    <button class="form-submit" type="submit">Prepare email enquiry</button>
+    <p class="form-note">This form opens your email app; it does not create an account or submit data to a server. If it does not open, email <a href="mailto:everyvoicedirector@outlook.com">everyvoicedirector@outlook.com</a>.</p>
+    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+  </form>
 </div>
 
 </div>
 </section>
+</main>
 
 <!-- FOOTER -->
 <footer>
 <div class="container">
   <p class="footer-brand">CELION</p>
   <p>Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, Queensland, Australia</p>
-  <p>Australian-owned, formulated in Australia, made to Australian standards.</p>
+  <p>Australian-owned and formulated in Australia.</p>
+  <p>Final manufacturing, label, regulatory classification and availability to be confirmed before launch.</p>
+  <p class="footer-links"><a href="battery-enquiries.html">Battery wholesale enquiries</a> &middot; <a href="automation-enquiries.html">Industrial automation enquiries</a></p>
   <p style="margin-top:16px;opacity:.5">&copy; 2026 Every Voice Pty Ltd. All rights reserved.</p>
 </div>
 </footer>
@@ -586,23 +693,56 @@ window.addEventListener('scroll', () => {
 const toggle = document.getElementById('navToggle');
 const links = document.getElementById('navLinks');
 toggle.addEventListener('click', () => {
-  links.classList.toggle('open');
+  const isOpen = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(isOpen));
+  toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
 });
 links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => links.classList.remove('open'));
+  a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+  });
 });
 
-// Reveal on scroll
+// Prepare a mailto enquiry without requiring a backend or account
+const wholesaleForm = document.getElementById('wholesaleForm');
+const formStatus = document.getElementById('formStatus');
+wholesaleForm.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!wholesaleForm.checkValidity()) {
+    wholesaleForm.reportValidity();
+    return;
+  }
+  const values = new FormData(wholesaleForm);
+  const subject = `CELION wholesale enquiry — ${values.get('company')}`;
+  const body = [
+    `Name: ${values.get('name')}`,
+    `Company: ${values.get('company')}`,
+    `Email: ${values.get('email')}`,
+    `Enquiry type: ${values.get('interest')}`,
+    '',
+    String(values.get('message'))
+  ].join('\n');
+  window.location.href = `mailto:everyvoicedirector@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  formStatus.textContent = 'Your email app should open with the enquiry prepared. If it does not, use the email link above.';
+});
+
+// Reveal on scroll, with a no-observer fallback
 const reveals = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-reveals.forEach(el => observer.observe(el));
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+} else {
+  reveals.forEach(el => el.classList.add('visible'));
+}
 </script>
 </body>
 </html>
