@@ -1,5 +1,7 @@
 // CELION website tests — zero dependencies, Node 18+.
-// Run from the website directory:  node --test tests/
+// Run from the website directory:  node --test tests/site.test.mjs
+//   (plain `node --test tests` also works; `node --test tests/` with a trailing
+//    slash breaks on Node 22.23.1 — treated as a module path, MODULE_NOT_FOUND)
 //
 // Covers: page structure, local link/image/anchor resolution, form safety,
 // mailto builder BEHAVIOUR (real DOM-shim execution, not just syntax),
