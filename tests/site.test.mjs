@@ -396,3 +396,98 @@ test('netlify.toml publishes root and sets security headers', () => {
   }
   assert.match(toml, /X-Content-Type-Options\s*=\s*"nosniff"/);
 });
+
+// ---------- wave 2 (2026-12-11): supplier-identity + evidence-gate regression ----------
+// Minimal CSV reader (handles quoted fields with embedded commas/escaped quotes).
+const parseCsv = (text) => {
+  const rows = [];
+  for (const line of text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter((l) => l.trim() !== '')) {
+    const fields = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (inQ) {
+        if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ',') { fields.push(cur); cur = ''; }
+      else cur += c;
+    }
+    fields.push(cur);
+    rows.push(fields);
+  }
+  return rows;
+};
+const readRepo = (rel) => readFileSync(resolve(ROOT, '..', rel), 'utf8');
+
+test('wave 2: no supplier, OEM or competitor identity leaks onto public pages', () => {
+  // Verified-identity names from the 2026-12-11 route pass stay internal only:
+  // SpiderWay Tech (Hefei), Aeson/Terrion StratoForse, PowerCap group, Solargone (dead lead).
+  const wave2Banned = [
+    /spider[\s-]?way/i, /\bekofil/i, /\baeson\b/i, /stratofor[cs]e/i, /\bterrion\b/i,
+    /powercap/i, /solargone/i, /\bhefei\b/i, /\banhui\b/i, /\bpn60\b/i, /\bq85\b/i,
+    /\bs95\b/i, /\bt115\b/i, /\bytx\d+/i, /\bln[2-6]\b/i,
+  ];
+  for (const page of PAGES) {
+    const text = stripTags(html[page]);
+    for (const re of wave2Banned) {
+      assert.ok(!re.test(text), `${page}: wave-2 supplier identity pattern ${re} must not appear`);
+    }
+  }
+});
+
+test('wave 2: enquiry pages contain no external links (single-source site, mailto only)', () => {
+  for (const page of ['battery-enquiries.html', 'automation-enquiries.html']) {
+    const external = [...html[page].matchAll(/(?:href|src)="https?:\/\//g)];
+    assert.equal(external.length, 0, `${page}: zero http(s) references`);
+    const mailtos = [...new Set([...html[page].matchAll(/mailto:([^"?]+)/g)].map((m) => m[1]))];
+    assert.deepEqual(mailtos, ['celiondistribution@outlook.com'], `${page}: single enquiry desk address`);
+  }
+});
+
+test('wave 2: evidence checklist is exactly 21 SKUs and every compliance gate is still closed', () => {
+  const rows = parseCsv(readRepo('12_CELION_BATTERY_SKU_EVIDENCE_CHECKLIST.csv'));
+  const header = rows[0];
+  const data = rows.slice(1);
+  assert.equal(data.length, 21, '21-SKU boundary is hard — no SKU added or dropped');
+  const idx = (name) => { const i = header.indexOf(name); assert.ok(i >= 0, `column ${name} exists`); return i; };
+  const gateCols = [
+    'datasheet_on_authoritative_table', 'un38_3_transport_evidence',
+    'sa_ts_5398_or_applicable_standard_evidence', 'cec_listing_status',
+    'eess_registration', 'moq_confirmed', 'lead_time_confirmed',
+    'stock_confirmed', 'warranty_terms_confirmed',
+  ].map(idx);
+  const closedPrefix = /^(UNVERIFIED|NOT LISTED|NOT DONE|MISSING)\b/;
+  for (const r of data) {
+    for (const c of gateCols) {
+      assert.ok(closedPrefix.test(r[c]), `gate open on ${r[0]}: "${r[c]}"`);
+    }
+    assert.match(r[idx('public_copy_allowed')], /^NO\b/, `${r[0]}: public copy stays withheld`);
+  }
+});
+
+test('wave 2: public spec sources are dated and labelled on every checklist row', () => {
+  const rows = parseCsv(readRepo('12_CELION_BATTERY_SKU_EVIDENCE_CHECKLIST.csv'));
+  const src = rows[0].indexOf('public_spec_source_2026_12_11');
+  const verdict = rows[0].indexOf('public_source_vs_list');
+  assert.ok(src >= 0 && verdict >= 0, 'wave-2 columns present');
+  for (const r of rows.slice(1)) {
+    assert.ok(r[src].length > 0 && r[verdict].length > 0, `${r[0]}: both wave-2 cells filled`);
+    assert.match(r[src], /2026-12-11/, `${r[0]}: source carries the check date`);
+    // every row either found something or records the negative — no blank states
+    if (/NONE/.test(r[verdict])) assert.match(r[verdict], /found|direct/i, `${r[0]}: negative labelled`);
+  }
+});
+
+test('wave 2: quote intake ledger stays empty and RFQ queue has zero sent rows', () => {
+  const ledger = parseCsv(readRepo('outbound/quotes_ledger.csv'));
+  assert.equal(ledger.length, 1, 'quotes ledger is header-only while the gate is closed');
+  const q = parseCsv(readRepo('06_CELION_RFQ_QUEUE.csv'));
+  const sendIdx = q[0].indexOf('rfq_send_date');
+  const statusIdx = q[0].indexOf('rfq_status');
+  assert.ok(sendIdx >= 0 && statusIdx >= 0, 'queue columns exist');
+  for (const r of q.slice(1)) {
+    assert.ok(!/\d{4}-\d{2}-\d{2}/.test(r[sendIdx]), `${r[0]}: no real send date — nothing scheduled/sent`);
+    assert.ok(!/^SENT/i.test(r[statusIdx]), `${r[0]}: status must not be SENT`);
+  }
+});
