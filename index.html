@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CELION — Premium Daily Wellness | Australia</title>
 <meta name="description" content="Australian-owned premium daily wellness. Two formats, one standard. Every milligram on the pack. Wholesale enquiries welcome.">
+<link rel="canonical" href="https://trillionaire88.github.io/celion/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1D33'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' text-anchor='middle' fill='%23C9985A'%3EC%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B1D33">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CELION">
+<meta property="og:title" content="CELION — Premium Daily Wellness | Australia">
+<meta property="og:description" content="Australian-owned premium daily wellness. Two formats, one standard. Wholesale enquiries welcome.">
+<meta property="og:url" content="https://trillionaire88.github.io/celion/">
+<meta property="og:image" content="https://trillionaire88.github.io/celion/img/pack-pair.jpg">
+<meta property="og:image:alt" content="CELION Daily Drink packs">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CELION — Premium Daily Wellness | Australia">
+<meta name="twitter:description" content="Australian-owned premium daily wellness. Two formats, one standard. Wholesale enquiries welcome.">
+<meta name="twitter:image" content="https://trillionaire88.github.io/celion/img/pack-pair.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"CELION","legalName":"Every Voice Pty Ltd","url":"https://trillionaire88.github.io/celion/","logo":"https://trillionaire88.github.io/celion/img/pack-pair.jpg","email":"everyvoicedirector@outlook.com","taxID":"ABN 37 696 098 218","address":{"@type":"PostalAddress","addressLocality":"Brisbane","addressRegion":"QLD","addressCountry":"AU"}}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -201,6 +218,16 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
 .reveal-delay-1{transition-delay:.1s}
 .reveal-delay-2{transition-delay:.2s}
 .reveal-delay-3{transition-delay:.3s}
+/* Keep content visible if scripts or IntersectionObserver are unavailable */
+.no-io .reveal{opacity:1;transform:none}
+/* Visible keyboard focus */
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .reveal{opacity:1;transform:none}
+}
 
 /* RESPONSIVE */
 @media(max-width:1024px){
@@ -235,6 +262,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   .ingredient-name{font-size:.72rem}
 }
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
 
@@ -248,7 +276,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
     <li><a href="#standard">The Standard</a></li>
     <li><a href="#wholesale">Wholesale</a></li>
   </ul>
-  <button class="nav-toggle" id="navToggle" aria-label="Menu">
+  <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-controls="navLinks" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </div>
@@ -586,14 +614,21 @@ window.addEventListener('scroll', () => {
 const toggle = document.getElementById('navToggle');
 const links = document.getElementById('navLinks');
 toggle.addEventListener('click', () => {
-  links.classList.toggle('open');
+  const open = links.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', String(open));
 });
 links.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => links.classList.remove('open'));
+  a.addEventListener('click', () => {
+    links.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
 });
 
 // Reveal on scroll
 const reveals = document.querySelectorAll('.reveal');
+if (!('IntersectionObserver' in window)) {
+  document.documentElement.classList.add('no-io');
+} else {
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -603,6 +638,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 reveals.forEach(el => observer.observe(el));
+}
 </script>
 </body>
 </html>
