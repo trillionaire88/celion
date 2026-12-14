@@ -52,3 +52,27 @@ test('inline script parses', () => {
   assert.ok(scripts.length > 0);
   for (const code of scripts) assert.doesNotThrow(() => new Function(code));
 });
+
+test('sitemap.xml lists the canonical URL and robots.txt points to it', () => {
+  const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1];
+  const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), 'sitemap missing canonical URL');
+  const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
+  assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`), 'robots.txt missing Sitemap line');
+});
+
+test('Organization structured data is valid JSON and matches the footer details', () => {
+  const m = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(m, 'no JSON-LD block');
+  const data = JSON.parse(m[1]);
+  assert.equal(data['@type'], 'Organization');
+  assert.equal(data.legalName, 'Every Voice Pty Ltd');
+  assert.ok(html.includes(data.email), 'JSON-LD email not shown on the page');
+  assert.ok(html.includes(data.taxID), 'JSON-LD ABN not shown on the page');
+});
+
+test('CI workflow runs these tests with read-only permissions', () => {
+  const wf = readFileSync(join(root, '.github/workflows/site-checks.yml'), 'utf8');
+  assert.match(wf, /permissions:\s*\n\s*contents: read/);
+  assert.match(wf, /node --test tests\/site\.test\.mjs/);
+});
