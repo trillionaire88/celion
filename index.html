@@ -627,11 +627,11 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
   <h2 class="wholesale-title">Plan a CELION range for your stores<br>or enquire about bulk orders.</h2>
   <p class="wholesale-sub">CELION is being prepared for launch. Trade buyers and stockists can enquire about the formulation, planned range and launch timing. Pricing, MOQ, lead time and final availability are confirmed after manufacturing is finalised.</p>
   <div class="contact-block">
-    <a href="mailto:everyvoicedirector@outlook.com" class="contact-email">everyvoicedirector@outlook.com</a>
+    <a href="mailto:jeremy@everyvoicegroup.com" class="contact-email">jeremy@everyvoicegroup.com</a>
     <p class="contact-phone">0439 303 839</p>
     <p class="contact-company">Every Voice Pty Ltd &middot; ABN 37 696 098 218 &middot; Brisbane, QLD &middot; Trade enquiries only</p>
   </div>
-  <form class="wholesale-form" id="wholesaleForm" action="mailto:everyvoicedirector@outlook.com" method="post" enctype="text/plain">
+  <form class="wholesale-form" id="wholesaleForm" action="mailto:jeremy@everyvoicegroup.com" method="post" enctype="text/plain">
     <div class="form-grid">
       <div class="form-field">
         <label for="contactName">Your name <span aria-hidden="true">*</span></label>
@@ -661,7 +661,7 @@ footer .footer-brand{font-family:var(--serif);font-size:.9rem;font-weight:600;le
       </div>
     </div>
     <button class="form-submit" type="submit">Prepare email enquiry</button>
-    <p class="form-note">This form opens your email app; it does not create an account or submit data to a server. If it does not open, email <a href="mailto:everyvoicedirector@outlook.com">everyvoicedirector@outlook.com</a>.</p>
+    <p class="form-note">This form opens your email app; it does not create an account or submit data to a server. If it does not open, email <a href="mailto:jeremy@everyvoicegroup.com">jeremy@everyvoicegroup.com</a>.</p>
     <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
   </form>
 </div>
@@ -724,7 +724,7 @@ wholesaleForm.addEventListener('submit', event => {
     '',
     String(values.get('message'))
   ].join('\n');
-  window.location.href = `mailto:everyvoicedirector@outlook.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:jeremy@everyvoicegroup.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   formStatus.textContent = 'Your email app should open with the enquiry prepared. If it does not, use the email link above.';
 });
 

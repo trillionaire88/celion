@@ -80,7 +80,7 @@ test('venture pages cross-link', () => {
 test('wholesale form is mailto-only and labelled', () => {
   const h = html['index.html'];
   const form = h.match(/<form[\s\S]*?<\/form>/)[0];
-  assert.match(form, /action="mailto:everyvoicedirector@outlook\.com"/);
+  assert.match(form, /action="mailto:jeremy@everyvoicegroup\.com"/);
   assert.ok(!/action="https?:/.test(form), 'no server submission');
   for (const m of form.matchAll(/<(?:input|select|textarea)\b[^>]*id="([^"]+)"/g)) {
     assert.ok(new RegExp(`<label[^>]*for="${m[1]}"`).test(form), `field ${m[1]} has no label`);
@@ -136,7 +136,7 @@ test('mailto enquiry body uses real newlines and carries every field', () => {
   };
   const { locationHref, status } = runWholesaleScript({ valid: true, values });
   assert.ok(locationHref, 'mailto navigation happened');
-  assert.ok(locationHref.startsWith('mailto:everyvoicedirector@outlook.com?'), 'correct recipient');
+  assert.ok(locationHref.startsWith('mailto:jeremy@everyvoicegroup.com?'), 'correct recipient');
   const url = new URL(locationHref);
   const subject = url.searchParams.get('subject');
   const body = url.searchParams.get('body');
@@ -165,7 +165,7 @@ test('regression: join separator is a newline escape, not a literal backslash-n'
 test('battery quote form is mailto-only, complete and labelled', () => {
   const h = html['battery-enquiries.html'];
   const form = h.match(/<form[\s\S]*?<\/form>/)[0];
-  assert.match(form, /action="mailto:celiondistribution@outlook\.com"/);
+  assert.match(form, /action="mailto:jeremy@everyvoicegroup\.com"/);
   assert.ok(!/action="https?:/.test(form), 'no server submission');
   for (const m of form.matchAll(/<(?:input|select|textarea)\b[^>]*id="([^"]+)"/g)) {
     const id = m[1];
@@ -223,7 +223,7 @@ test('battery quote mailto uses real newlines and carries every field', () => {
   };
   const { locationHref, status } = runBatteryQuoteScript({ valid: true, values });
   assert.ok(locationHref, 'mailto navigation happened');
-  assert.ok(locationHref.startsWith('mailto:celiondistribution@outlook.com?'), 'correct battery desk recipient');
+  assert.ok(locationHref.startsWith('mailto:jeremy@everyvoicegroup.com?'), 'correct battery desk recipient');
   const url = new URL(locationHref);
   const subject = url.searchParams.get('subject');
   const body = url.searchParams.get('body');
@@ -354,7 +354,7 @@ test('automation page families and protocols match the industrial facts', () => 
   }
   assert.match(page, /<strong>Specifications on request<\/strong>/, "spec-withholding notice shown");
   assert.match(page, /buyer brief \(July 2026\) and trade catalogue \(June 2026\)/);
-  assert.match(page, /celiondistribution@outlook\.com/);
+  assert.match(page, /jeremy@everyvoicegroup\.com/);
   assert.match(page, /does not create an order or commitment/);
 });
 
@@ -444,7 +444,7 @@ test('wave 2: enquiry pages contain no external links (single-source site, mailt
     const external = [...html[page].matchAll(/(?:href|src)="https?:\/\//g)];
     assert.equal(external.length, 0, `${page}: zero http(s) references`);
     const mailtos = [...new Set([...html[page].matchAll(/mailto:([^"?]+)/g)].map((m) => m[1]))];
-    assert.deepEqual(mailtos, ['celiondistribution@outlook.com'], `${page}: single enquiry desk address`);
+    assert.deepEqual(mailtos, ['jeremy@everyvoicegroup.com'], `${page}: single enquiry desk address`);
   }
 });
 

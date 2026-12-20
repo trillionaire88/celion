@@ -52,7 +52,7 @@ form label{display:block;font-size:.86rem;font-weight:600;color:var(--navy);marg
 <section class="section">
 <h2>Trade quote and pricing requests</h2>
 <p>Trade buyers can start three things here: a buyer pack request (the current price list and SKU sheet), an application quote — tell us the mix and volumes and a landed quote comes back from one desk in Brisbane — or a trade volume pricing enquiry. Final pricing, scope, availability, MOQ, lead time and compliance documents are confirmed only after supplier documentation is reviewed, and pricing is confirmed at order.</p>
-<form id="quoteForm" action="mailto:celiondistribution@outlook.com" method="get" enctype="text/plain">
+<form id="quoteForm" action="mailto:jeremy@everyvoicegroup.com" method="get" enctype="text/plain">
 <div class="formrow">
 <div><label for="qName">Your name *</label><input id="qName" name="name" type="text" autocomplete="name" required></div>
 <div><label for="qCompany">Business name *</label><input id="qCompany" name="company" type="text" autocomplete="organization" required></div>
@@ -94,7 +94,7 @@ form label{display:block;font-size:.86rem;font-weight:600;color:var(--navy);marg
 <p class="status" id="quoteStatus" role="status" aria-live="polite"></p>
 <p class="formnote">This form does not create an account or submit data to a server — it opens your own email app with the enquiry prefilled. Nothing is sent until you press send there. Do not include payment or card details. Sending an enquiry creates no order and commits neither side.</p>
 </form>
-<div class="cta" style="margin-top:26px"><h2>Prefer plain email?</h2><p>Write to the battery desk directly and include your application, product family and delivery location. This is an enquiry only and does not create an order or commitment.</p><a class="button" href="mailto:celiondistribution@outlook.com?subject=Aus%20Sodium%20Energy%20wholesale%20enquiry">celiondistribution@outlook.com</a><p class="small" style="color:rgba(240,235,229,.6)">Every Voice Pty Ltd · ABN 37 696 098 218 · Brisbane, Queensland, Australia</p></div>
+<div class="cta" style="margin-top:26px"><h2>Prefer plain email?</h2><p>Write to the battery desk directly and include your application, product family and delivery location. This is an enquiry only and does not create an order or commitment.</p><a class="button" href="mailto:jeremy@everyvoicegroup.com?subject=Aus%20Sodium%20Energy%20wholesale%20enquiry">jeremy@everyvoicegroup.com</a><p class="small" style="color:rgba(240,235,229,.6)">Every Voice Pty Ltd · ABN 37 696 098 218 · Brisbane, Queensland, Australia</p></div>
 </section>
 </main>
 <footer>Aus Sodium Energy · CELION · Wholesale enquiries only · Technical and compliance details confirmed before order.</footer>
@@ -126,7 +126,7 @@ form label{display:block;font-size:.86rem;font-weight:600;color:var(--navy);marg
       'Sent from the Aus Sodium Energy battery enquiry page. Enquiry only — no order, quote or commitment exists until terms are confirmed at order.'
     ].join('\n');
     var subject = 'CELION battery wholesale enquiry — ' + fd.get('company');
-    window.location.href = 'mailto:celiondistribution@outlook.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines);
+    window.location.href = 'mailto:jeremy@everyvoicegroup.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines);
     status.textContent = 'Your email app should open with the enquiry prefilled. Nothing is sent until you press send there.';
   });
 })();
