@@ -337,7 +337,7 @@ test('battery page carries only the verified source-list facts', () => {
   for (const p of prices) assert.ok(page.includes(p), `price endpoint shown: ${p}`);
   assert.match(page, /ex GST/);
   assert.match(page, /confirmed at order/);
-  assert.match(page, /Technical release gate/);
+  assert.match(page, /<strong>Specifications on request<\/strong>/, "spec-withholding notice shown");
 });
 
 test('automation page families and protocols match the industrial facts', () => {
@@ -351,7 +351,7 @@ test('automation page families and protocols match the industrial facts', () => 
   for (const proto of ['Modbus', 'MQTT', 'OPC UA', 'HTTP']) {
     assert.ok(page.includes(proto), `protocol stated: ${proto}`);
   }
-  assert.match(page, /Technical release gate/);
+  assert.match(page, /<strong>Specifications on request<\/strong>/, "spec-withholding notice shown");
   assert.match(page, /buyer brief \(July 2026\) and trade catalogue \(June 2026\)/);
   assert.match(page, /celiondistribution@outlook\.com/);
   assert.match(page, /does not create an order or commitment/);
