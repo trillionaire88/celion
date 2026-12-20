@@ -335,7 +335,8 @@ test('battery page carries only the verified source-list facts', () => {
   const page = html['battery-enquiries.html'];
   assert.ok(page.includes(`<strong>${skuCount}</strong>`), 'SKU count shown');
   for (const p of prices) assert.ok(page.includes(p), `price endpoint shown: ${p}`);
-  assert.match(page, /ex GST/);
+  assert.match(page, /AUD \(no GST added\)/);
+  assert.doesNotMatch(page, /ex GST|exclusive of GST/i);
   assert.match(page, /confirmed at order/);
   assert.match(page, /<strong>Specifications on request<\/strong>/, "spec-withholding notice shown");
 });
